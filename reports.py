@@ -41,3 +41,15 @@ def group_entries_by_country(entries: Iterable[Entry]):
         sorted(entries, key=lambda report: report["country"]),
         key=lambda report: report["country"],
     )
+
+
+def make_average_gdp_report(
+    entries: Iterable[Entry],
+) -> list[AverageGDPReport]:
+    entries_grouped_by_county = group_entries_by_country(entries)
+    report: list[AverageGDPReport] = [
+        {"country": name, "gdp": calculate_average_gdp(entries)}
+        for name, entries in entries_grouped_by_county
+    ]
+
+    return sorted(report, key=lambda report: report["gdp"], reverse=True)
