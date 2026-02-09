@@ -21,7 +21,10 @@ def _create_parser() -> argparse.ArgumentParser:
         type=argparse.FileType("r", encoding="utf-8"),
         nargs="+",
     )
-    parser.add_argument("--report")
+    parser.add_argument(
+        "--report",
+        choices=REPORT_MAPPING.keys(),
+    )
 
     return parser
 
