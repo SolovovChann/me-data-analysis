@@ -2,6 +2,7 @@ from reports import (
     Entry,
     calculate_average_gdp,
     cast_to_int,
+    group_entries_by_country,
 )
 
 
@@ -100,3 +101,46 @@ class TestCalculateAverageGdp:
             },
         ]
         assert calculate_average_gdp(entries) == 1500.0
+
+
+class TestGroupEntriesByCountry:
+    def test_groups_correctly(self) -> None:
+        entries: list[Entry] = [
+            {
+                "country": "B",
+                "year": "",
+                "gdp": "",
+                "gdp_growth": "",
+                "inflation": "",
+                "unemployment": "",
+                "population": "",
+                "continent": "",
+            },
+            {
+                "country": "A",
+                "year": "",
+                "gdp": "",
+                "gdp_growth": "",
+                "inflation": "",
+                "unemployment": "",
+                "population": "",
+                "continent": "",
+            },
+            {
+                "country": "B",
+                "year": "",
+                "gdp": "",
+                "gdp_growth": "",
+                "inflation": "",
+                "unemployment": "",
+                "population": "",
+                "continent": "",
+            },
+        ]
+        grouped = group_entries_by_country(entries)
+        groups = [(country, list(items)) for country, items in grouped]
+        assert len(groups) == 2
+        assert groups[0][0] == "A"
+        assert len(groups[0][1]) == 1
+        assert groups[1][0] == "B"
+        assert len(groups[1][1]) == 2
