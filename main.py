@@ -3,6 +3,8 @@ import csv
 import sys
 from typing import IO, Any, Callable, Iterable, Iterator, cast
 
+import tabulate
+
 from reports import Entry, make_average_gdp_report
 
 
@@ -11,7 +13,31 @@ REPORT_MAPPING: dict[str, Callable[[Iterable[Entry]], Iterable[Any]]] = {
 }
 
 
-def main() -> int: ...
+def main() -> int:
+    parser = _create_parser()
+    args = parser.parse_args()
+
+    if not args.files:
+        print("Specify at least one file with a '--file' flag")
+        return 1
+
+    if not args.report:
+        print("Specify report type with a '--report' flag")
+        return 1
+
+    entries = _read_files_as_entries(args.files)
+    report = REPORT_MAPPING[args.report](entries)
+
+    print(
+        tabulate.tabulate(
+            report,
+            headers="keys",
+            tablefmt="pretty",
+            showindex=True,
+        )
+    )
+
+    return 0
 
 
 def _create_parser() -> argparse.ArgumentParser:
