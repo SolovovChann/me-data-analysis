@@ -13,6 +13,16 @@ class Entry(TypedDict):
     continent: str
 
 
+def cast_to_int(value: str, *, default: int = 0) -> int:
+    if not value:
+        return default
+
+    try:
+        return int(value.strip().replace(",", ""))
+    except ValueError:
+        return default
+
+
 def group_entries_by_country(entries: Iterable[Entry]):
     return groupby(
         sorted(entries, key=lambda report: report["country"]),
