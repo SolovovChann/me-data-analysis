@@ -14,6 +14,11 @@ class Entry(TypedDict):
     continent: str
 
 
+class AverageGDPReport(TypedDict):
+    country: str
+    gdp: float
+
+
 def cast_to_int(value: str, *, default: int = 0) -> int:
     if not value:
         return default
