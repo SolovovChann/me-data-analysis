@@ -1,9 +1,14 @@
 import argparse
 import csv
 import sys
-from typing import IO, Iterator, cast
+from typing import IO, Any, Callable, Iterable, Iterator, cast
 
-from reports import Entry
+from reports import Entry, make_average_gdp_report
+
+
+REPORT_MAPPING: dict[str, Callable[[Iterable[Entry]], Iterable[Any]]] = {
+    "average-gdp": make_average_gdp_report,
+}
 
 
 def main() -> int: ...
