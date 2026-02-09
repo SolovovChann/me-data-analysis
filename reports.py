@@ -1,4 +1,5 @@
 from itertools import groupby
+from statistics import mean
 from typing import Iterable, TypedDict
 
 
@@ -21,6 +22,13 @@ def cast_to_int(value: str, *, default: int = 0) -> int:
         return int(value.strip().replace(",", ""))
     except ValueError:
         return default
+
+
+def calculate_average_gdp(reports: Iterable[Entry]) -> float:
+    return round(
+        mean(cast_to_int(report["gdp"]) for report in reports),
+        ndigits=2,
+    )
 
 
 def group_entries_by_country(entries: Iterable[Entry]):
